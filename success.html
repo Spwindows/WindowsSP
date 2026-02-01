@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Submission received</title>
+</head>
+<body>
+  <h2>Thanks! We’ve received your request.</h2>
+  <p id="msg"></p>
+  <p><a href="/">Back to estimator</a></p>
+
+  <script>
+    (function(){
+      var next = localStorage.getItem('spwc_next') || 'estimate';
+      var bookingUrl = localStorage.getItem('spwc_booking_url') || '';
+      try { localStorage.removeItem('spwc_next'); } catch(e) {}
+
+      var msgEl = document.getElementById('msg');
+      if(next === 'request_booking' && bookingUrl){
+        msgEl.textContent = 'Opening booking page…';
+        // Give the browser a moment to finish navigation
+        setTimeout(function(){ window.location.href = bookingUrl; }, 600);
+      } else {
+        msgEl.textContent = 'We’ll be in touch shortly to confirm details.';
+      }
+    })();
+  </script>
+</body>
+</html>
